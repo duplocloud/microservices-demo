@@ -37,3 +37,51 @@ resources:
 # - ../kustomize/components/container-images-tag
 # - ../kustomize/components/container-images-tag-suffix
 # - ../kustomize/components/container-images-registry
+ - ingress.yaml
+
+# --- Added by DuploCloud kube-deploy ---
+namespace: boutique-gk-test-10
+
+patches:
+ - path: frontend-external-clusterip.patch.yaml
+   target:
+     kind: Service
+     name: frontend-external
+
+labels:
+ - pairs:
+     app.kubernetes.io/managed-by: duplo-kube-deploy
+   includeSelectors: false
+   includeTemplates: true
+
+images:
+ - name: adservice
+   newName: docker.io/amalduplocloud/microservices-demo-adservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: cartservice
+   newName: docker.io/amalduplocloud/microservices-demo-cartservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: checkoutservice
+   newName: docker.io/amalduplocloud/microservices-demo-checkoutservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: currencyservice
+   newName: docker.io/amalduplocloud/microservices-demo-currencyservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: emailservice
+   newName: docker.io/amalduplocloud/microservices-demo-emailservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: frontend
+   newName: docker.io/amalduplocloud/microservices-demo-frontend
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: paymentservice
+   newName: docker.io/amalduplocloud/microservices-demo-paymentservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: productcatalogservice
+   newName: docker.io/amalduplocloud/microservices-demo-productcatalogservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: recommendationservice
+   newName: docker.io/amalduplocloud/microservices-demo-recommendationservice
+   newTag: duplo-kube-deploy-gk-test-10
+ - name: shippingservice
+   newName: docker.io/amalduplocloud/microservices-demo-shippingservice
+   newTag: duplo-kube-deploy-gk-test-10
